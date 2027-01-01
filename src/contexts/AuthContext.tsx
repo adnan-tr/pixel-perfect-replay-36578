@@ -39,7 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const refreshUser = async () => {
-    if (!import.meta.env.VITE_API_URL) { setLoading(false); return; }
+    if (!import.meta.env['VITE_API_URL']) { setLoading(false); return; }
     setLoading(true);
     try {
       const data = await authAPI.me();

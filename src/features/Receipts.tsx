@@ -140,7 +140,7 @@ export default function Receipts() {
       await receiptAPI.addLine(householdId, selectedId, {
         product_id: lineProductId,
         quantity: lineQuantity || '1',
-        unit_price: lineUnitPrice || undefined,
+        ...(lineUnitPrice ? { unit_price: lineUnitPrice } : {}),
       });
       setLineProductId('');
       setLineQuantity('1');

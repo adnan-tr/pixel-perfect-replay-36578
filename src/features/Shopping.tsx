@@ -419,7 +419,7 @@ export default function Shopping() {
                       key={item.id}
                       id={item.id}
                       name={item.product_name || 'Unknown item'}
-                      brand={item.product_brand}
+                      brand={item.product_brand ?? null}
                       quantity={item.quantity || '1'}
                       unit={item.unit || 'piece'}
                       checked={item.status === 'in_cart'}
@@ -448,7 +448,7 @@ export default function Shopping() {
                           key={item.id}
                           id={item.id}
                           name={item.product_name || 'Unknown item'}
-                          brand={item.product_brand}
+                          brand={item.product_brand ?? null}
                           quantity={item.quantity || '1'}
                           unit={item.unit || 'piece'}
                           checked={true}

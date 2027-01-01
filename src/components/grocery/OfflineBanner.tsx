@@ -1,4 +1,4 @@
-import { useOnlineStatus } from '../pwa/useOnlineStatus';
+import { useOnlineStatus } from '../../pwa/useOnlineStatus';
 
 export function OfflineBanner() {
   const online = useOnlineStatus();

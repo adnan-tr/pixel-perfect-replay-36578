@@ -108,8 +108,8 @@ export default function Pantry() {
       open: true,
       item,
       lowStockThreshold: item.low_stock_threshold || '',
-      nearestExpiryDate: item.nearest_expiry_date ? item.nearest_expiry_date.split('T')[0] : '',
-      lastVerifiedAt: item.last_verified_at ? item.last_verified_at.split('T')[0] : '',
+      nearestExpiryDate: item.nearest_expiry_date ? item.nearest_expiry_date.split('T')[0] ?? '' : '',
+      lastVerifiedAt: item.last_verified_at ? item.last_verified_at.split('T')[0] ?? '' : '',
       isSubmitting: false,
       error: null,
     });
@@ -201,8 +201,8 @@ export default function Pantry() {
 
     const payload: ManualPantryItemCreate = {
       name: addState.name,
-      brand: addState.brand || undefined,
-      barcode: addState.barcode || undefined,
+      ...(addState.brand ? { brand: addState.brand } : {}),
+      ...(addState.barcode ? { barcode: addState.barcode } : {}),
       base_unit: addState.baseUnit,
       tracking_mode: addState.trackingMode,
       source_type: 'manual',
