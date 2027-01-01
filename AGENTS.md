@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## GroceryAI architecture
+- Retain imported React contexts and the existing external cookie/CSRF API contracts; no database, authentication-provider, or backend replacement is authorized.
+- Screen implementations live in src/features; TanStack route modules are thin adapters required by the hosting stack, keeping presentation portable to the original React Router application.
+- Never populate previews with fabricated household data; disconnected screens show unavailable summaries and disable data mutations.
